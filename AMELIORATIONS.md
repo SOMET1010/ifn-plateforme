@@ -153,3 +153,49 @@ Pour toute question concernant ces améliorations, veuillez consulter :
 
 **Version :** 1.0  
 **Dernière mise à jour :** 19 octobre 2025
+
+
+
+## Améliorations Avancées (Vague 2)
+
+### Accessibilité et UX
+
+- **Composant `SkipToContent`** : Permet aux utilisateurs de lecteurs d'écran de sauter directement au contenu principal.
+- **Annonces de page** : Le hook `usePageAnnouncement` annonce les changements de page pour une meilleure orientation.
+- **Gestion du focus** : Le hook `useFocusManagement` permet de gérer le focus programmatiquement après des actions.
+- **Composants d'alerte accessibles** : `AccessibleError` et `AccessibleSuccess` pour des messages clairs.
+
+### Monitoring et Logging
+
+- **Service de logging centralisé (`logger.ts`)** : 
+  - Niveaux de log (DEBUG, INFO, WARN, ERROR, FATAL).
+  - Contexte enrichi (ID utilisateur, session, URL).
+  - Stockage local et envoi vers des services externes (ex: Sentry).
+  - Export et téléchargement des logs.
+- **Service de monitoring des performances (`performance.ts`)** :
+  - Suivi des Core Web Vitals (LCP, FID, CLS).
+  - Analyse des temps de chargement de page (TTFB, DOM Interactive).
+  - Mesure de la durée des actions utilisateur.
+  - Intégration avec Google Analytics.
+
+### SEO et PWA
+
+- **Composant `SEOHead`** : 
+  - Gestion complète des métadonnées (Open Graph, Twitter Cards).
+  - Optimisé pour le partage sur les réseaux sociaux (Facebook, WhatsApp).
+  - Métadonnées par défaut pour les pages principales.
+- **Manifest PWA (`manifest.json`)** :
+  - Configuration pour une expérience d'application installable.
+  - Icônes, screenshots, et raccourcis pour un accès rapide.
+  - Cible de partage pour une intégration native.
+
+### Sécurité
+
+- **Service de sécurité (`sanitizer.ts`)** :
+  - **Protection XSS** : `escapeHtml` et `stripHtml` pour nettoyer les entrées.
+  - **Validation et nettoyage** : Fonctions pour URL, email, téléphone, montants.
+  - **Validation de mot de passe** : Critères de force et feedback.
+  - **Protection CSRF** : Génération et validation de tokens.
+  - **Rate Limiting côté client** : Pour prévenir les abus.
+  - **Détection de caractères dangereux** : Prévention des injections SQL et XSS basiques.
+
